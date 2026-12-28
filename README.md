@@ -43,8 +43,4 @@ Pierwszy test sprawdza sumy kontrolne Intel HEX, zawartość program.bin, tablic
 
 [Zgłoś wynik w Issues](https://github.com/MarauTech/IR85/issues). Podaj rewizję PCB, model ESP32, napięcie na podstawce i obserwowane zachowanie. Nie publikuj adresów MAC ani danych osobowych.
 
-## Strona projektu
-
-Strona działa bez procesu budowania. Uruchom lokalnie poleceniem `python -m http.server 8000` i otwórz http://localhost:8000. Linki do zweryfikowanych ofert Elecrow konfiguruje się w [assets/shop.js](assets/shop.js).
-
 [Autorzy, źródła i warunki użycia](NOTICE.md)
