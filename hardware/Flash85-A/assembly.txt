@@ -1,0 +1,24 @@
+MarauTech Flash85  /  R1  /  48 × 38 mm
+
+Adapter ISP do klasycznego ESP32 DevKit z GPIO21 jako SCK. Połączenie USB i programowanie realizuje ESP32. Płytka ma własny układ pinów J1. Nie podłączaj taśmy AVR ISP 2×3 ani przewodu USB bezpośrednio do J1.
+
+Patrząc na stronę z podstawką i logo u góry, podłącz J1 od góry do dołu.
+J1    sygnał      ESP32       ATtiny85 DIP-8
+1     RST         GPIO27      1
+2     VCC         3V3         8
+3     SCK         GPIO21      7
+4     MISO        GPIO19      6
+5     MOSI        GPIO23      5
+6     GND         GND         4
+Nóżki 2 i 3 pozostają wolne. Układ wymaga działającego zegara wewnętrznego.
+
+Montaż i próba
+1. Wlutuj R1 4,7 kΩ między RESET i 3V3 oraz R2 1 kΩ w obwodzie kontrolki. Wlutuj podstawkę DIP-8 wycięciem ku logo, C1 100 nF bez polaryzacji i listwę J1. D1 ma anodę po lewej i katodę po prawej. PWR sygnalizuje wyłącznie obecność napięcia.
+2. Przy odłączonym USB sprawdź połączenia i brak zwarcia zasilania. Przewody powinny być krótkie. Zasilaj wyłącznie z 3V3 ESP32. Nie używaj VIN, 5 V ani dodatkowego zasilacza.
+3. Z pustą podstawką podłącz USB i sprawdź 3,3 V między nóżkami 8 (+) i 4 (masa). Odłącz USB. Włóż ATtiny85 wycięciem ku logo. Nóżka 1 oznaczona kropką ma znaleźć się u góry po lewej.
+4. Podłącz ESP32 przewodem USB do transmisji danych. Zamknij monitor portu. Do wgrania wcześniej przygotowanego pilota EU służy plik Wgraj-A-B.cmd w folderze firmware. Używa GPIO21. Programator sprawdza model ESP32. Nie jest uniwersalnym narzędziem do dowolnego HEX.
+5. Poczekaj na potwierdzenie weryfikacji. Przed każdym wyjęciem albo włożeniem ATtiny85 odłącz USB. Nie programuj jednocześnie w układzie pilota.
+
+Produkcja
+Dwie warstwy FR-4, grubość 1,6 mm, miedź 1 oz. Proponowana czarna maska i biały nadruk po obu stronach. HASL bezołowiowy lub ENIG. Bez montażu i bez szablonu. Cztery otwory niemetalizowane Ø2,8 mm na dystanse M2,5. Podgląd PNG jest poglądowy. Przed serią sprawdź prototyp.
+

@@ -1,0 +1,8 @@
+Oznaczenie;Ilość;Część;Rozstaw
+U1;1;Podstawka DIP-8 wąska do ATtiny85;7,62 mm między rzędami i 2,54 mm między pinami
+J1;1;Goldpin prosty 1×6;2,54 mm
+C1;1;Ceramiczny 100 nF 104 min. 6,3 V;2,54 mm
+R1;1;4,7 kΩ 0,25 W;osiowy 10,16 mm
+R2;1;1 kΩ 0,25 W;osiowy 10,16 mm
+D1;1;LED czerwona 3 mm;2,54 mm
+Połączenie;6;Przewody żeńskie Dupont do ESP32 z goldpinami;2,54 mm

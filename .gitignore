@@ -1,0 +1,10 @@
+*.log
+*-wynik.txt
+__pycache__/
+*.pyc
+*.elf
+*.bak
+*.kicad_prl
+*-backups/
+.DS_Store
+.venv/

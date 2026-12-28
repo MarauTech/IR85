@@ -1,0 +1,32 @@
+MarauTech Flash85   /   trzy niezależne projekty
+
+A   48 × 38 mm   ESP32 podłączony przewodami. Szczegóły w hardware/Flash85-A/assembly.txt.
+B   68 × 50 mm   Wyjmowany ESP32-DevKitC, dwa gniazda 1×19 w rozstawie 25,4 mm.
+C   76 × 54 mm   ESP32-WROOM-32E-N4 lutowany na płytce, USB-B i CH340C. Antena wystaje 6,19 mm poza obrys.
+
+Do Elecrow wgraj tylko jeden plik Gerber.zip na jeden projekt. Nie wgrywaj zbiorczego archiwum. FR-4, dwie warstwy, 1,6 mm, miedź 1 oz, nadruk biały, maska np. czarna. W C polecam ENIG i szablon pasty na górę. Sprawdź podgląd producenta, zwłaszcza wiercenia i odstępy. Pliki .kicad_pcb służą do edycji i importu do EasyEDA Pro. Po imporcie B i C odbuduj strefę masy B.Cu i wykonaj DRC. Pliki zawierają PCB, bez edytowalnego schematu. Gerbery wyeksportowano bezpośrednio z geometrii, bez konwersji przez EasyEDA. Dla B i C podgląd pokazuje warstwy od strony elementów i od spodu. Szablon HTML otwórz i drukuj na A4 w skali 100%.
+
+Wspólne
+U1 to podstawka DIP-8 wycięciem ku logo. Nóżka 1 po lewej u góry. PWR jest tylko kontrolką zasilania, anoda po lewej przy plusie. C1 to 100 nF. R1 podciąga RESET przez 4,7 kΩ do 3,3 V. Używaj izolacyjnych dystansów M2,5. Nie podawaj 5 V na ATtiny85. Podłączaj jeden programator naraz. Nie wkładaj ani nie wyjmuj układów pod napięciem.
+U1 pin 1 — GPIO27 RESET, 4 — masa, 5 — GPIO23 MOSI, 6 — GPIO19 MISO, 7 — GPIO21 SCK, 8 — 3V3. Piny 2 i 3 wolne. Brak zewnętrznego zegara dla ATtiny85. Nie zmieniaj fuse na kwarc.
+
+B   montaż
+Najpierw porównaj nadruk DevKit z podanym układem. Sam rozstaw nie gwarantuje zgodności. Patrząc od góry, antena u góry, port USB na dole, numeruj obie listwy od góry od 1 do 19. Lewa J1 ma 1 = 3V3, 11 = GPIO27, 14 = GND. Prawa J2 ma 1 = GND, 2 = GPIO23, 6 = GPIO21, 7 = GND, 8 = GPIO19. Jeżeli opis któregokolwiek podłączonego pinu jest inny, nie podłączaj zasilania. Użyj wersji A. Wlutuj dwie proste listwy żeńskie, wsuń DevKit z męskimi pinami, podłącz USB DevKitu. Pozostaw miejsce na wtyczkę. Moduł nie wymaga dodatkowego zasilania.
+
+C   montaż
+U2 musi być klasycznym ESP32-WROOM-32E, nie ESP32-S3 ani C3. Antena poza płytką. Stosuj montaż rozpływowy, pod modułem jest pole masy z dziewięcioma oknami pasty. U3 CH340C ma pin 1 u góry po lewej, zewnętrzny kwarc nie jest potrzebny. U4 AP2112K-3.3 ma trzy nóżki po lewej, pin 1 u góry po lewej. Przed lutowaniem zweryfikuj zgodność obudowy USB-B z Lumberg 2411 02. SW1 to EN, SW2 to BOOT, standardowe przyciski NO z czterema nóżkami. Zasilanie i dane przez kabel USB-B z transmisją danych. Linia 5 V dochodzi do regulatora, mostek i procesory pracują przy 3,3 V. W tym prototypie brak automatycznego resetu, osobnych zabezpieczeń TVS i bezpiecznika USB. Nie jest to produkt przetestowany pod kątem ESD ani zgodności USB.
+
+Uruchomienie
+1. Sprawdź orientację i brak zwarć przy odłączonym zasilaniu. C przetestuj najpierw z ograniczeniem prądowym. Sprawdź napięcie 3,3 V przy pustej podstawce między pinem 8 i 4. Zweryfikuj wykrycie portu COM. W C może być potrzebny sterownik CH340.
+2. Odłącz USB, włóż ATtiny85, podłącz USB i zamknij monitor portu. W folderze firmware na tym komputerze uruchom Wgraj-A-B.cmd dla A lub B, Wgraj-C.cmd dla C. Wybierz poprawny COM. Skrypt nie jest przypisany do jednego MAC. Używa istniejącego środowiska PlatformIO i esptool. Wersja C wymaga wejścia w tryb ładowania przed identyfikacją i ponownie przed ładowaniem do RAM. Trzymaj BOOT, naciśnij i zwolnij EN, puść BOOT. Powtórz na komunikat.
+3. Dołączone oprogramowanie służy wyłącznie do wcześniejszego pilota EU. Wymaga ATtiny85 z low fuse 0x62, bez blokad, z pustym flash lub obsługiwaną poprzednią wersją. Wgranie zastępuje wcześniejszy obsługiwany program w ATtiny85. ESP32 wykonuje kod z RAM. Program nie zmienia fuse i nie jest uniwersalnym programatorem plików HEX. Sama podmiana HEX nie zmienia programu wbudowanego w program.bin. Zaczekaj na potwierdzenie weryfikacji. Przed wyjęciem układu odłącz USB.
+
+Kontrole
+Zweryfikowano mapowanie pinów, odstępy geometryczne, łączność pól i zgodność wierceń. W B oraz C sprawdzono również ciągłość masy z uwzględnieniem przelotek. Nie wykonano testów fizycznych, walidacji USB ani importu B i C w EasyEDA. Zamów prototyp przed serią.
+Dokumentacja i pochodzenie
+https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+https://www.diodes.com/assets/Datasheets/AP2112.pdf
+https://github.com/KiCad/kicad-footprints/blob/master/Connector_USB.pretty/USB_B_Lumberg_2411_02_Horizontal.kicad_mod
+https://github.com/KiCad/kicad-symbols/blob/master/Interface_USB.lib
+Logo według github.com/MarauTech. Program pilota oparty na TV-B-Gone 1.2, Mitch Altman i Limor Fried, zmieniono piny i obsługę przycisku. CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/  https://github.com/adafruit/TV-B-Gone-kit

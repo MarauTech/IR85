@@ -1,0 +1,18 @@
+MarauTech IR85 EU   /   R3   /   40 × 64 mm
+
+Do produkcji PCB służy wyłącznie Gerber.zip. Plik IR85-R3.kicad_pcb to projekt do edycji w KiCad. Projekt obejmuje płytkę bez edytowalnego schematu. Podgląd PNG jest poglądowy. Dwie warstwy, FR4 1,6 mm, miedź 35 µm, zalecana czarna maska, biały nadruk, ENIG dla złotego napisu na spodzie. Odsłonięty napis jest połączony z masą. Użyj dystansów izolacyjnych M2,5. Zachowaj odstęp od metalowej obudowy.
+
+Montaż od strony elementów, diody u góry
+1. Najpierw przylutuj AO3400A. Jeden pad u góry to dren, na dole od lewej są bramka i źródło. 2N2222 nie pasuje. R5 220 Ω łączy nóżkę 5 U1 z bramką. R7 47 kΩ łączy bramkę z masą. R6 470 Ω zasila czerwoną diodę D5 z nóżki 7. Przycisk SW1 zwiera nóżkę 6 do masy.
+2. Użyj czterech TSAL6100. Każda ma osobny rezystor 27 Ω w anodzie. Nie stosuj z tymi rezystorami diod 20 mA. Wszystkie LED mają anodę po lewej. Skieruj cztery emitery równolegle do przodu, zaginając nóżki z dala od podstawy. Kąt połowy natężenia wynosi ±10°. Nie patrz w emitery ani nie kieruj ich w oczy.
+3. C1 100 nF bez polaryzacji, C2 100 µF plusem w lewo. Sprawdź brak zwarcia J1. Użyj krótkich przewodów i stabilizowanego źródła 3,3 V ±2% o wydajności minimum 0,5 A. Plus z lewej, GND z prawej. Brak zabezpieczenia przed odwrotną polaryzacją. Nie podawaj 5 V ani napięcia bezpośrednio z ogniwa Li-ion.
+4. Najpierw bez ATtiny sprawdź napięcie na pinie 8 względem 4. Odłącz zasilanie i włóż zaprogramowany ATtiny85 nacięciem do góry. Użyj Pilot-8MHz.hex i zegara wewnętrznego 8 MHz. Nie włączaj kwarcu. U1 programuj poza płytką.
+5. Oczekiwane są dwa mignięcia D5 po włączeniu. Naciśnij i puść START. Seria 113 kodów trwa około 48 s. Na własnym sprzęcie sprawdź reakcję i zasięg. Zwykły miernik uśrednia impulsy. Oscyloskopem z sondą różnicową albo dwoma kanałami względem GND i funkcją odejmowania sprawdź napięcie na każdym R1–R4. Nie podłączaj zacisku masy oscyloskopu do końców rezystora. Około 1,94 V w impulsie odpowiada 72 mA. Przy 2,4 V lub więcej przerwij próbę i sprawdź zasilanie, rezystory i diody. Próby w temperaturze pokojowej.
+
+Obliczenie przy 3,3 V, Vf 1,35 V, Rds 0,048 Ω i czterech równych gałęziach daje (3,3 − 1,35)/(27 + 4 × 0,048) ≈ 71,7 mA na diodę w czasie przewodzenia. Rzeczywista wartość zależy od temperatury, Vf i zasilania. Katalogowe 200 mA dotyczy określonych impulsów, dlatego nie przyjęto go jako prądu dla wszystkich kodów.
+EasyEDA Pro DRC bez błędów. W Gerberach sprawdzono obecność obu wypełnień, wierzchołki maski logo nad miedzią, 42 otwory metalizowane i 4 niemetalizowane. Przed serią wykonaj prototyp. Nie przeprowadzono testów fizycznych.
+https://www.vishay.com/docs/81009/tsal6100.pdf
+https://www.aosmd.com/sites/default/files/res/data_sheets/AO3400A.pdf
+Logo uproszczone według https://github.com/MarauTech
+Firmware EU, adaptacja TV-B-Gone 1.2, Mitch Altman i Limor Fried, zmienione piny i obsługa przycisku. CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
+https://github.com/adafruit/TV-B-Gone-kit

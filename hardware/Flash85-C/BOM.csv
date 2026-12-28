@@ -1,0 +1,16 @@
+﻿Oznaczenie;Ilość;Część;Obudowa
+U1;1;Podstawka wąska DIP-8 do ATtiny85;7,62 × 2,54 mm
+C1;1;100 nF ceramiczny 104;THT 2,54 mm
+R1;1;4,7 kΩ 0,25 W;osiowy raster 10,16 mm
+R2;1;1 kΩ 0,25 W;osiowy raster 10,16 mm
+D1;1;LED czerwona 3 mm;THT 2,54 mm
+U2;1;Espressif ESP32-WROOM-32E-N4;SMD 38 + pole masy
+U3;1;WCH CH340C z wewnętrznym zegarem;SOIC-16 3,9 mm 1,27 mm
+U4;1;AP2112K-3.3TRG1;SOT-23-5
+J1;1;USB-B Lumberg 2411 02;THT kątowe
+SW1 SW2;2;Przycisk chwilowy NO;6 × 6 mm raster 6,5 × 4,5 mm
+C2 C5 C6;3;100 nF X7R 10 V;0805
+C3 C8;2;10 µF X5R 10 V;0805
+C4;1;1 µF X7R 10 V;0805
+C7;1;4,7 µF X5R 10 V;0805
+R3 R4;2;10 kΩ 1%;0805

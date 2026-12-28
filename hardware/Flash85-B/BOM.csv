@@ -1,0 +1,8 @@
+﻿Oznaczenie;Ilość;Część;Obudowa
+U1;1;Podstawka wąska DIP-8 do ATtiny85;7,62 × 2,54 mm
+C1;1;100 nF ceramiczny 104;THT 2,54 mm
+R1;1;4,7 kΩ 0,25 W;osiowy raster 10,16 mm
+R2;1;1 kΩ 0,25 W;osiowy raster 10,16 mm
+D1;1;LED czerwona 3 mm;THT 2,54 mm
+J1 J2;2;Gniazdo żeńskie proste 1×19;2,54 mm odstęp rzędów 25,4 mm
+ESP32;1;ESP32-DevKitC V4 lub zgodny pinowo;38 pinów

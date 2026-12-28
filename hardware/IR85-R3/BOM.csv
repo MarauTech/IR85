@@ -1,0 +1,14 @@
+﻿Oznaczenie;Liczba;Element;Obudowa i rozstaw
+U1;1;ATtiny85 z wgranym programem EU i wewnętrznym zegarem 8 MHz;DIP-8 7,62 mm
+XU1;1;Podstawka pod U1;DIP-8 7,62 mm
+D5;1;Czerwona LED;THT 5 mm raster 2,54 mm
+C1;1;100 nF ceramiczny 104;Raster 2,54 mm
+C2;1;100 µF min. 6,3 V;Średnica maks. 6,3 mm raster 2,5 mm
+J1;1;Złącze zasilania 3,3 V;1 × 2 raster 2,54 mm
+SW1;1;Przycisk chwilowy NO (do obudowy wysokość 16 mm od PCB);THT 6 × 6 mm raster 6,5 × 4,5 mm
+D1–D4;4;Vishay TSAL6100 940 nm;5 mm 2,54 mm
+R1–R4;4;27 Ω 1% 0,5 W kompaktowy;osiowy raster 10,16 mm korpus do 7 × 3,4 mm
+R5;1;220 Ω 0,25 W;osiowy 10,16 mm
+R6;1;470 Ω 0,25 W;osiowy 10,16 mm
+R7;1;47 kΩ 0,25 W;osiowy 10,16 mm
+Q1;1;AO3400A N-MOSFET;SMD SOT-23 G1 S2 D3

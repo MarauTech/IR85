@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR85 • Zbuduj własny pilot TV-B-Gone | MarauTech</title>
+<meta name="description" content="Zbuduj pilot IR85 z ATtiny85. Wybierz programator ESP32, pobierz projekty PCB, zaprogramuj układ i wydrukuj obudowę.">
+<meta name="theme-color" content="#111417">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/shop.js"></script><script defer src="assets/site.js"></script><script defer src="assets/model.js"></script>
+<header><nav><a class="brand" href="#start"><b>Marau</b>Tech</a><div><a href="#plytki">Płytki</a><a href="#budowa">Instrukcja</a><a href="#druk">Obudowa 3D</a></div><a class="git" href="https://github.com/MarauTech/IR85">GitHub ↗</a></nav></header>
+<main id="start">
+<section id="hero"><div class="wrap hero"><div class="intro">
+<small><i></i> PROJEKT DIY &nbsp; / &nbsp; R3 &nbsp; · &nbsp; EU</small>
+<h1>Zbuduj własny<br>pilot <em>IR85.</em></h1>
+<p>Cztery diody podczerwieni, jeden przycisk i ATtiny85. Złóż własną wersję TV-B-Gone z bazą 113 kodów zasilania dla telewizorów europejskich.</p>
+<div class="actions"><a class="primary" href="#budowa">Zacznij montaż ↓</a><a href="#plytki">Wybierz PCB ↗</a></div>
+</div>
+<figure class="stage"><div class="rings"></div><div class="art"><div class="pcb rear"></div><div class="pcb front"></div></div><figcaption>IR85 &nbsp;/&nbsp; 40 × 64 MM &nbsp; • &nbsp; WIZUALIZACJA PCB</figcaption></figure>
+</div></section>
+<div class="stats"><div class="wrap"><div><strong>3,3 V</strong>Zasilanie zewnętrzne</div><div><strong>940 nm</strong>Podczerwień</div><div><strong>8 MHz</strong>Zegar wewnętrzny</div><div><strong>~48 s</strong>Pełna seria kodów</div></div></div>
+<section class="wrap" id="plytki"><small>01 &nbsp; / &nbsp; PLIKI PRODUKCYJNE</small><h2>Pilot i trzy programatory</h2>
+<p class="lead">Potrzebujesz płytki IR85 i jednego sposobu na zaprogramowanie ATtiny85. Jeśli masz już programator AVR ISP, możesz pominąć Flash85.</p>
+<div id="tabs" aria-label="Wybór płytki"><button data-id="IR85-R3" aria-pressed="true">IR85 <span>Pilot</span></button><button data-id="Flash85-A">A <span>Przewody</span></button><button data-id="Flash85-B">B <span>DevKit</span></button><button data-id="Flash85-C">C <span>WROOM</span></button></div>
+<div class="board"><a id="zoom" href="hardware/IR85-R3/preview.png" target="_blank" rel="noopener"><img id="photo" src="hardware/IR85-R3/preview.png" alt="IR85 R3 z obu stron"><span>Powiększ ↗</span></a><div id="spec" aria-live="polite"></div></div>
+<p class="note"><b>Przed zamówieniem</b> &nbsp; Każdy projekt zamów osobno, używając jego Gerber.zip. Wybierz FR-4, dwie warstwy, 1,6 mm i miedź 1 oz. Projekty są prototypami. Sprawdź podgląd producenta i zacznij od małej serii. Linki do gotowych ofert Elecrow dodamy po ich weryfikacji.</p>
+</section>
+<section id="budowa"><div class="wrap"><small>02 &nbsp; / &nbsp; WARSZTAT</small><h2>Od części do pierwszego testu</h2>
+<div class="tutorial"><aside><div><b>Twoje postępy</b><output id="count">0 / 6</output></div><progress value="0" max="6"></progress><p>Odhaczaj wykonane kroki. Postęp zostaje w tej przeglądarce.</p><button id="clear">Wyczyść postęp</button></aside>
+<div id="steps">
+<article><h3>Przygotuj części</h3><p>Pobierz <a href="hardware/IR85-R3/BOM.csv">listę części IR85</a>. Przygotuj lutownicę, topnik, pincetę, multimetr i stabilizowane źródło 3,3 V ±2% o wydajności co najmniej 0,5 A. Płytka nie zawiera baterii ani układu ładowania.</p><p>Użyj czterech <b>Vishay TSAL6100</b> i czterech osobnych rezystorów 27 Ω, 1%, 0,5 W. Zwykłe diody 20 mA nie nadają się do tego układu. Tranzystor to AO3400A w obudowie SOT-23.</p></article>
+<article><h3>Podłącz programator</h3><p>Pracuj przy odłączonym USB. Do Flash85-A podłącz przewody w kolejności z tabeli. Dla B sprawdź <a href="guide/print.html">szablon 1:1</a> i układ pinów przed wsunięciem DevKitu. Dla C wlutuj moduł anteną poza obrys PCB. <a href="guide/flash85.txt">Pełna instrukcja Flash85</a></p>
+<table><thead><tr><th>J1 w A</th><th>ESP32</th><th>ATtiny85</th></tr></thead><tbody>
+<tr><td>1 · RESET</td><td>GPIO27</td><td>1</td></tr><tr><td>2 · VCC</td><td>3V3</td><td>8</td></tr><tr><td>3 · SCK</td><td>GPIO21</td><td>7</td></tr><tr><td>4 · MISO</td><td>GPIO19</td><td>6</td></tr><tr><td>5 · MOSI</td><td>GPIO23</td><td>5</td></tr><tr><td>6 · GND</td><td>GND</td><td>4</td></tr></tbody></table>
+<p>Najpierw podłącz USB z pustą podstawką. Sprawdź 3,3 V między pinami 8 (+) i 4 (GND). Odłącz USB, włóż ATtiny85 wycięciem ku logo programatora i podłącz ponownie.</p></article>
+<article><h3>Wgraj program EU</h3><p>Na Windows zainstaluj Python 3.11. <a href="firmware/IR85-EU.zip" download>Pobierz pakiet programu</a>, rozpakuj i otwórz terminal w folderze z plikiem program.py. Uruchom kolejno oba polecenia.</p>
+<pre><code>py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+<p>Zamknij monitor portu. Uruchom <b>Wgraj-A-B.cmd</b> dla A lub B albo <b>Wgraj-C.cmd</b> dla C. Wybierz port COM. W wersji C przytrzymaj BOOT, naciśnij i puść EN, a potem puść BOOT. Powtórz tę sekwencję na prośbę skryptu.</p>
+<p>Potwierdzenie zapisu zastąpi obsługiwaną poprzednią wersję programu. Skrypt akceptuje tylko wybrane stany pamięci i low fuse 0x62. Poczekaj na potwierdzenie weryfikacji i odłącz USB przed wyjęciem układu. Nie przełączaj zegara na kwarc.</p>
+<p>Masz własny AVR ISP? Użyj <a href="firmware/Pilot-8MHz.hex" download>Pilot-8MHz.hex</a> dla ATtiny85 z wewnętrznym zegarem 8 MHz. Skrypt Flash85 używa obrazu wbudowanego w program.bin.</p></article>
+<article><h3>Wlutuj elementy pilota</h3><p>Zacznij od Q1. Patrząc od góry, diodami w stronę górnej krawędzi, dren jest u góry, bramka na dole po lewej, a źródło po prawej. Wlutuj R1–R4 po 27 Ω, R5 220 Ω, R6 470 Ω i R7 47 kΩ.</p>
+<p>Wlutuj C1 100 nF, podstawkę DIP-8 wycięciem ku diodom, SW1 oraz C2 100 µF plusem po lewej. Do obudowy użyj przycisku o wysokości całkowitej 16 mm i C2 o wysokości do 13 mm. Anody wszystkich diod są po lewej. Skieruj D1–D4 równolegle do przodu, zaginając nóżki z dala od korpusu. <a href="hardware/IR85-R3/assembly.txt">Orientacja i pomiary</a></p></article>
+<article><h3>Sprawdź napięcie i uruchom</h3><p>Przy wyłączonym zasilaniu sprawdź brak zwarcia J1. Podaj na J1 stabilizowane 3,3 V, plus z lewej. Nie stosuj 5 V ani ogniwa Li-ion bez regulatora. Sprawdź piny 8 i 4 pustej podstawki. Odłącz zasilanie i przełóż zaprogramowany układ do pilota.</p>
+<p>Po włączeniu czerwona D5 powinna mignąć dwukrotnie. Naciśnij i puść START. Kolejne naciśnięcie zatrzyma serię w przerwie między kodami. Testuj tylko na własnym telewizorze albo za zgodą właściciela. Nie patrz w emitery. Model telewizora może nie obsługiwać żadnego z kodów.</p></article>
+<article><h3>Zamknij obudowę</h3><p>Przymierz PCB bez zasilania. Ustaw osie diod IR 4,4 mm nad laminatem, przeprowadź przewody przez tylny otwór i sprawdź swobodny ruch START. Załóż pokrywę i delikatnie dokręć cztery wkręty do tworzywa 2,5 × 20 mm. <a href="#druk">Modele do druku ↓</a></p></article>
+</div></div></div></section>
+<section id="druk" class="wrap"><small>03 &nbsp; / &nbsp; DRUK 3D</small><h2>Obudowa do IR85 R3</h2><div class="case"><div class="viewer"><canvas width="840" height="650" aria-label="Trójwymiarowy model obudowy. Przeciągnij, aby obrócić."></canvas><div><label for="explode">Rozsuń części</label><input id="explode" type="range" min="0" max="100" value="36"><button id="reset">Reset</button></div></div><div>
+<h3>Pokrywa i podstawa</h3><p>45,2 × 69,2 × 23,5 mm. Obudowa z wyjściem na przewód zasilający. Przeciągnij model, aby obejrzeć otwory i słupki montażowe.</p><p>Wydruk próbny zacznij od PETG lub PLA, warstwy 0,2 mm i trzech obrysów. Oba STL są już odwrócone do druku.</p><div class="actions"><a class="primary" href="case/base.stl" download>Podstawa ↓</a><a href="case/lid.stl" download>Pokrywa ↓</a></div><p><a href="case/README.md">Wymiary i tolerancje ↗</a></p></div></div></section>
+</main><footer><div class="wrap"><a class="brand" href="#start"><b>Marau</b>Tech</a><a href="https://github.com/MarauTech/IR85/issues">Zgłoś wynik testu ↗</a><a href="https://github.com/MarauTech/IR85/blob/main/NOTICE.md">Autorzy i licencje ↗</a></div></footer>
+</html>
